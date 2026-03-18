@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenClaw AI — Binance Smart Experience Layer</title>
+  <meta name="description" content="Premium AI-powered assistant for the Binance ecosystem with 3D visualization and smart automation." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+  
+  <!-- CDNs -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="dark-theme">
+  <!-- 3D Background Canvas -->
+  <canvas id="three-canvas" class="webgl-bg"></canvas>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor"></div>
+  <div class="cursor-glow"></div>
+
+  <!-- Navbar -->
+  <nav id="navbar" class="nav-transparent">
+    <div class="container nav-container">
+      <div class="logo">
+        <div class="logo-icon">⚪</div>
+        <span class="logo-text">OpenClaw<span class="accent">AI</span></span>
+      </div>
+      
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#dashboard" class="nav-item">Dashboard</a></li>
+        <li><a href="#trade" class="nav-item">Trade</a></li>
+        <li><a href="#portfolio" class="nav-item">Portfolio</a></li>
+        <li><a href="#ai-tools" class="nav-item">AI + Tools</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="https://accounts.binance.com" target="_blank" class="btn btn-glass">
+          <span>Sign In</span>
+        </a>
+        <a href="#demo" class="btn btn-primary btn-glow">
+          <span>Get Started</span>
+          <i data-lucide="arrow-right" class="icon-sm"></i>
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ========== HERO SECTION ========== -->
+    <section id="dashboard" class="hero">
+      <div class="container hero-container">
+        <!-- Feature Info Panel (Left) -->
+        <div class="hero-content reveal">
+          <div id="hero-feature-panel">
+            <div class="badge-premium"><span class="dot"></span> AI Command Center</div>
+            <h1 id="hero-title" class="hero-title">AI <span class="gradient-text">Copilot</span></h1>
+            <p id="hero-desc" class="hero-subtitle">Your personal Binance strategist. Real-time insights, automated risk management, and smart execution.</p>
+            <div class="hero-cta">
+              <button class="btn btn-primary btn-xl">Explore Feature</button>
+              <button class="btn btn-glass btn-xl" id="hero-next-feature">Next Feature</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Phone Arc Visual (Right) -->
+        <div class="hero-visual reveal">
+          <div class="phones-arc-container">
+            <!-- AI Copilot (Active) -->
+            <div class="phone-wrapper active" data-index="0">
+              <div class="phone-frame">
+                <div class="phone-screen bg-ai-copilot">
+                  <div class="mock-ui-hd">
+                    <div class="mock-header">AI COPILOT <span class="mock-status">LIVE</span></div>
+                    <div class="mock-neural-hud">
+                      <div class="mock-hud-ring"></div>
+                      <div class="mock-hud-core"></div>
+                    </div>
+                    <div class="mock-terminal">
+                      <div class="mock-term-line">> Analyzing BTC/USDT...</div>
+                      <div class="mock-term-line">> Correlation: 0.94</div>
+                      <div class="mock-term-line">> RSI Divergence detected.</div>
+                      <div class="mock-term-line green">> Execution Ready.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="phone-label">AI Copilot</span>
+            </div>
+            <!-- Market Pulse -->
+            <div class="phone-wrapper" data-index="1">
+              <div class="phone-frame">
+                <div class="phone-screen bg-market-pulse">
+                  <div class="mock-ui-hd">
+                    <div class="mock-header">MARKET PULSE</div>
+                    <div class="mock-ticker-wall">
+                      <div class="mock-ticker">BNB $624.5 <span class="up">+2.4%</span></div>
+                      <div class="mock-ticker">BTC $68.2K <span class="down">-1.1%</span></div>
+                    </div>
+                    <div class="mock-main-chart">
+                      <div class="mock-candle-group">
+                        <div class="mock-c-up" style="height: 60%"></div>
+                        <div class="mock-c-up" style="height: 80%"></div>
+                        <div class="mock-c-down" style="height: 40%"></div>
+                        <div class="mock-c-up" style="height: 70%"></div>
+                      </div>
+                    </div>
+                    <div class="mock-vol-bars">
+                      <div class="mv-bar"></div><div class="mv-bar"></div><div class="mv-bar"></div><div class="mv-bar"></div><div class="mv-bar"></div>
+                    </div>
+                    <div class="mock-home-bar">
+                      <div class="mock-binance-logo"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="phone-label">Market Pulse</span>
+            </div>
+            <!-- Portfolio -->
+            <div class="phone-wrapper" data-index="2">
+              <div class="phone-frame">
+                <div class="phone-screen bg-portfolio">
+                  <div class="mock-ui-hd">
+                    <div class="mock-header">PORTFOLIO COACH</div>
+                    <div class="mock-balance">
+                      <div class="mock-b-label">Total Assets</div>
+                      <div class="mock-b-val">$14,284.50</div>
+                    </div>
+                    <div class="mock-asset-rows-hd">
+                      <div class="mock-a-row"><span>BNB</span> <strong>45%</strong></div>
+                      <div class="mock-a-row"><span>BTC</span> <strong>30%</strong></div>
+                      <div class="mock-a-row"><span>SOL</span> <strong>15%</strong></div>
+                      <div class="mock-a-row"><span>USDT</span> <strong>10%</strong></div>
+                    </div>
+                    <div class="mock-health-meter">
+                      <div class="mh-fill"></div>
+                      <span>Health: 94/100</span>
+                    </div>
+                    <div class="mock-home-bar">
+                      <div class="mock-binance-logo"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="phone-label">Portfolio</span>
+            </div>
+            <!-- Tools -->
+            <div class="phone-wrapper" data-index="3">
+              <div class="phone-frame">
+                <div class="phone-screen bg-tools">
+                  <div class="mock-ui-hd">
+                    <div class="mock-header">AI INTEL HUB</div>
+                    <div class="mock-tool-grid-hd">
+                      <div class="mh-tile"><span>Scan</span></div>
+                      <div class="mh-tile"><span>Forge</span></div>
+                      <div class="mh-tile"><span>Alert</span></div>
+                      <div class="mh-tile"><span>Risk</span></div>
+                      <div class="mh-tile"><span>GPT</span></div>
+                      <div class="mh-tile"><span>Ops</span></div>
+                    </div>
+                    <div class="mock-footer-btn">Launch Workspace</div>
+                    <div class="mock-home-bar">
+                      <div class="mock-binance-logo"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="phone-label">AI Tools</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== TRADE PILLAR (Market Pulse) ========== -->
+    <section id="trade" class="features-bento-section reveal">
+      <div class="container">
+        <div class="section-intro text-center">
+          <h2 class="section-title">Trade <span class="gradient-text">Smarter</span></h2>
+          <p class="section-desc">Real-time market monitoring and AI-powered trade setups.</p>
+        </div>
+        <div class="bento-grid">
+          <div class="bento-item wide glass-card">
+            <div class="bento-content">
+              <div class="bento-icon"><i data-lucide="monitor"></i></div>
+              <h3>Neural Market Pulse</h3>
+              <p>Visualizing liquidity shifts and momentum across 500+ pairs.</p>
+              <div class="live-price-grid" id="price-ticker-lite">
+                <div class="price-item"><span>BNB</span> <strong id="price-bnb">---</strong></div>
+                <div class="price-item"><span>BTC</span> <strong id="price-btc">---</strong></div>
+                <div class="price-item"><span>ETH</span> <strong id="price-eth">---</strong></div>
+                <div class="price-item"><span>SOL</span> <strong id="price-sol">---</strong></div>
+                <div class="price-item"><span>XRP</span> <strong id="price-xrp">---</strong></div>
+                <div class="price-item"><span>ADA</span> <strong id="price-ada">---</strong></div>
+                <div class="price-item"><span>DOGE</span> <strong id="price-doge">---</strong></div>
+                <div class="price-item"><span>DOT</span> <strong id="price-dot">---</strong></div>
+                <div class="price-item"><span>SHIB</span> <strong id="price-shib">---</strong></div>
+                <div class="price-item"><span>AVAX</span> <strong id="price-avax">---</strong></div>
+              </div>
+            </div>
+            <div class="bento-visual-horizontal"></div>
+          </div>
+          <div class="bento-item glass-card">
+            <div class="bento-content">
+              <div class="bento-icon"><i data-lucide="bell"></i></div>
+              <h3>Smart Alerts</h3>
+              <p style="margin-bottom: 20px; font-size: 0.9rem; color: var(--clr-text-dim);">Get notified of significant market shifts or specific price targets.</p>
+              <button id="add-alert" class="btn btn-primary btn-block btn-sm">Set New Monitor</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PORTFOLIO PILLAR (Asset Management) ========== -->
+    <section id="portfolio" class="premium-tools-section reveal">
+      <div class="container">
+        <div class="section-intro text-center">
+          <h2 class="section-title">Manage <span class="gradient-text">Better</span></h2>
+          <p class="section-desc">Analyze your wealth with AI-driven scores and rebalancing.</p>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-card glass-card">
+            <div class="card-header-fancy">
+              <h3><i data-lucide="heart-pulse"></i> Health Score</h3>
+              <span id="p-health-badge" class="tag">Calculating...</span>
+            </div>
+            <div class="health-score-container">
+              <div class="score-display"><span id="health-score-val">0</span>/100</div>
+              <p id="health-desc">Scanning diversification and risk parameters...</p>
+            </div>
+            <button id="recheck-health" class="btn btn-outline btn-block btn-sm">Scan Portfolio Health</button>
+          </div>
+          <div class="tool-card glass-card">
+            <div class="card-header-fancy">
+              <h3><i data-lucide="trending-up"></i> "What If" Simulator</h3>
+              <span class="tag">Visual DCA</span>
+            </div>
+            <div class="input-stacked" style="margin-top: 24px;">
+              <input type="number" id="dca-amount" placeholder="Monthly Amount ($)" />
+              <select id="dca-frequency">
+                <option value="Daily">Daily</option>
+                <option value="Weekly">Weekly</option>
+                <option value="Monthly">Monthly</option>
+              </select>
+            </div>
+            <button id="simulate-dca" class="btn btn-primary btn-block">Run Visualization</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AI + TOOLS PILLAR (Efficiency & Creativity) ========== -->
+    <section id="ai-tools" class="demo-section-premium reveal">
+      <div class="container">
+        <div class="section-intro text-center">
+          <h2 class="section-title">Create <span class="gradient-text">Faster</span></h2>
+          <p class="section-desc">AI-powered marketing automation and creative assets.</p>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-card glass-card">
+            <div class="card-header-fancy">
+              <h3><i data-lucide="megaphone"></i> Content Forge</h3>
+              <span class="tag">Viral Tools</span>
+            </div>
+            <p style="margin-bottom: 24px; color: var(--clr-text-dim);">Generate high-conversion Twitter threads and educational Binance content in seconds.</p>
+            <button id="generate-campaign" class="btn btn-primary btn-block">Generate Viral Content</button>
+          </div>
+          <div class="tool-card glass-card">
+            <div class="card-header-fancy">
+              <h3><i data-lucide="shield-check"></i> Security Layer</h3>
+              <span class="tag">Safe Ops</span>
+            </div>
+            <p style="margin-bottom: 24px; color: var(--clr-text-dim);">AI-driven audit of your account health and potential risk vectors.</p>
+            <button id="start-profile-review" class="btn btn-primary btn-block">Run Security Scan</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AI INTELLIGENCE CORE ========== -->
+    <section id="demo" class="demo-section-premium reveal" style="padding-top: 50px;">
+      <div class="container">
+        <div class="section-intro text-center">
+          <h2 class="section-title">AI Command <span class="gradient-text">Core</span></h2>
+          <p class="section-desc">Your dedicated 24/7 assistant for complex Binance queries.</p>
+        </div>
+        <div class="demo-chat-premium glass-card">
+          <div class="chat-header">
+            <div class="chat-status"><span class="pulse"></span> OpenClaw AI Online</div>
+            <button id="clear-chat" class="btn btn-glass btn-sm">Clear History</button>
+          </div>
+          <div id="demo-messages" class="chat-messages-scroll">
+            <div class="neural-message ai">
+              <div class="avatar">⚡</div>
+              <div class="bubble">Command center active. How can I optimize your Binance experience?</div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <input type="text" id="demo-input" placeholder="Analyze my portfolio health, explain BTC movement..." />
+            <button id="demo-send" class="btn btn-primary btn-sm"><i data-lucide="send"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CTA PREMIUM ========== -->
+    <section class="cta-premium reveal">
+      <div class="container">
+        <div class="cta-card glass-morphism">
+          <div class="cta-glow"></div>
+          <h2>Ready for the next layer?</h2>
+          <p>Join 50,000+ traders using OpenClaw AI to redefine their experience.</p>
+          <div class="cta-btns">
+            <a href="#demo" class="btn btn-xl btn-primary btn-glow">Get Started Now</a>
+            <a href="#" class="btn btn-xl btn-glass">Documentation</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-premium">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-info">
+          <div class="logo">OpenClaw<span class="accent">AI</span></div>
+          <p>The visual intelligence layer for the Binance ecosystem.</p>
+        </div>
+        <div class="footer-links">
+          <div class="link-group">
+            <h4>Product</h4>
+            <a href="#demo">Intelligence</a>
+            <a href="#image-gen">Creativity</a>
+            <a href="#features">Security</a>
+          </div>
+          <div class="link-group">
+            <h4>Support</h4>
+            <a href="#">Help Center</a>
+            <a href="#">Status</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 OpenClaw AI. Built for the Binance community.</p>
+        <div class="socials">
+          <a href="#"><i data-lucide="twitter"></i></a>
+          <a href="#"><i data-lucide="github"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Modal -->
+  <div id="custom-modal" class="modal-overlay">
+    <div class="modal-card glass-morphism">
+      <div class="modal-header">
+        <h3 id="modal-title">System Action</h3>
+        <button id="modal-close" class="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-message"></p>
+        <div id="modal-input-container" style="display:none;">
+          <input type="text" id="modal-input" placeholder="Type here..." />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="modal-cancel" class="btn btn-glass btn-sm">Cancel</button>
+        <button id="modal-confirm" class="btn btn-primary btn-sm">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+  <script>
+    // Initialize Lucide Icons immediately
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
